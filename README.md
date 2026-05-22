@@ -6,14 +6,22 @@ Express + MySQL REST API (JWT, refresh tokens, file storage).
 
 ```bash
 npm install
-cp .env.example .env   # set DB_* and secrets
+```
+
+Copy `.env.example` to `.env` and specify `DB_*`, `JWT_SECRET`, etc.
+
+```bash
 npm run migrate
 npm run dev
 ```
 
 Default: `http://localhost:3000`
 
-**Migrations** use `CREATE TABLE IF NOT EXISTS`. To recreate tables after SQL changes: drop `files`, `tokens`, `users`, then run `npm run migrate` again.
+
+
+## Migrations 
+
+The database schema is extracted into SQL files in `migrations/` for ease of development and project delivery. Separate migration packages (Knex, Sequelize, TypeORM, etc.) were not included: they are launched via `migrations/run.js` on an already installed `mysql2` and built-in Node modules (`fs`, `path`).
 
 
 
